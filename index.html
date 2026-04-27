@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethereum Mining Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="theme-orb orb-one"></div>
+  <div class="theme-orb orb-two"></div>
+  <div class="theme-orb orb-three"></div>
+
+  <div id="notificationBox"></div>
+
+  <div class="dashboard">
+
+    <header>
+      <div>
+        <span class="top-label">Ethereum Network</span>
+        <h1>Ethereum Mining Dashboard</h1>
+        <p>Welcome, <span id="userName">User</span></p>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://wa.me/447510730200" target="_blank" class="support-btn">
+          💬 Customer Support
+        </a>
+        <button class="sound-btn" onclick="toggleSound()" id="soundToggleBtn">Sound: ON</button>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+      </div>
+    </header>
+
+    <section class="cards">
+
+      <div class="card">
+        <span class="card-label">Wallet</span>
+        <h3>Wallet Balance</h3>
+        <h2><span id="balance">0.00000000</span> ETH</h2>
+      </div>
+
+      <div class="card mining-card">
+        <span class="card-label">Live Mining</span>
+        <h3>Mining Profit</h3>
+
+        <div class="mining-animation" id="miningAnimation">
+          <div class="mining-core"></div>
+        </div>
+
+        <h2><span id="earning">0.00000000</span> ETH</h2>
+
+        <p>Status: <span id="miningStatus">Stopped</span></p>
+        <p>Mining Time: <span id="miningTimer">00:00:00</span></p>
+        <p>Mining Level: <span id="miningLevel">Level 1</span></p>
+
+        <div class="boost-badge">
+          ⚡ Current Boost: <span id="currentBoostText">1.00x</span>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-info">
+            <span>Mining Power</span>
+            <span id="progressPercent">35%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-info">
+            <span id="levelProgressText">Level Progress</span>
+            <span id="levelProgressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill level-progress-fill" id="levelProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="mining-buttons">
+          <button onclick="startMining()">Start</button>
+          <button onclick="stopMining()">Stop</button>
+          <button onclick="claimProfit()">Claim Profit</button>
+        </div>
+      </div>
+
+      <div class="card blockchain-card">
+        <span class="card-label">Network Blocks</span>
+        <h3>Blockchain</h3>
+
+        <div class="blockchain-container">
+          <div class="block">
+            <span>Block #1024</span>
+            <small>Waiting...</small>
+          </div>
+
+          <div class="chain-line"></div>
+
+          <div class="block">
+            <span>Block #1025</span>
+            <small>Waiting...</small>
+          </div>
+
+          <div class="chain-line"></div>
+
+          <div class="block">
+            <span>Block #1026</span>
+            <small>Waiting...</small>
+          </div>
+        </div>
+
+        <p id="blockchainStatus">Blockchain idle</p>
+      </div>
+
+      <div class="card">
+        <span class="card-label">Current Plan</span>
+        <h3>Active Plan</h3>
+        <h2 id="activePlanText">Basic</h2>
+        <p>Mining Speed: <span id="planSpeed">Slow</span></p>
+
+        <div class="boost-mini-card">
+          <span>Level Reward</span>
+          <strong id="levelRewardText">No Boost Yet</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="chart-section">
+      <div class="history-header">
+        <div>
+          <span class="section-label">Analytics</span>
+          <h2>Earnings Chart</h2>
+        </div>
+        <button class="clear-btn" onclick="clearChart()">Clear Chart</button>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="earningsChart"></canvas>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <span class="section-label">Performance</span>
+      <h2>Dashboard Stats</h2>
+
+      <div class="stats-box">
+        <div class="stat-card">
+          <h3>Total Deposits</h3>
+          <h2><span id="totalDeposits">0.00000000</span> ETH</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Withdrawals</h3>
+          <h2><span id="totalWithdrawals">0.00000000</span> ETH</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Claimed</h3>
+          <h2><span id="totalClaimed">0.00000000</span> ETH</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Mining Sessions</h3>
+          <h2><span id="miningSessions">0</span></h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Mining Time</h3>
+          <h2><span id="totalMiningTime">00:00:00</span></h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Mining Level</h3>
+          <h2><span id="statsMiningLevel">Level 1</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="plans">
+      <span class="section-label">Plans</span>
+      <h2>Ethereum Mining Plans</h2>
+
+      <div class="plan-box">
+
+        <div class="plan-card" id="basicPlanCard">
+          <span class="active-badge">ACTIVE</span>
+          <h3>Basic</h3>
+          <p>Slow Mining</p>
+          <p>Rate: 0.00000001 ETH/sec</p>
+          <button onclick="selectPlan('basic')">Select Basic</button>
+        </div>
+
+        <div class="plan-card" id="proPlanCard">
+          <span class="active-badge">ACTIVE</span>
+          <h3>Pro</h3>
+          <p>Medium Mining</p>
+          <p>Rate: 0.00000005 ETH/sec</p>
+          <button onclick="selectPlan('pro')">Select Pro</button>
+        </div>
+
+        <div class="plan-card" id="premiumPlanCard">
+          <span class="active-badge">ACTIVE</span>
+          <h3>Premium</h3>
+          <p>Fast Mining</p>
+          <p>Rate: 0.00000010 ETH/sec</p>
+          <button onclick="selectPlan('premium')">Select Premium</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="wallet-section">
+      <span class="section-label">Wallet Actions</span>
+      <h2>Ethereum Wallet</h2>
+
+      <div class="wallet-actions">
+        <input type="number" id="amountInput" placeholder="Enter ETH amount" step="0.00000001" />
+        <input type="text" id="withdrawAddress" placeholder="Enter ETH wallet address" />
+        <button onclick="depositAmount()">Deposit</button>
+        <button onclick="withdrawAmount()">Withdraw</button>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <div>
+          <span class="section-label">Records</span>
+          <h2>Transaction History</h2>
+        </div>
+        <button class="clear-btn" onclick="clearHistory()">Clear History</button>
+      </div>
+
+      <ul id="historyList"></ul>
+    </section>
+
+    <section class="reset-section">
+      <span class="section-label">Danger Zone</span>
+      <h2>Reset Account</h2>
+      <p>This will reset balance, mining profit, stats, plan, history, and chart.</p>
+      <button class="reset-btn" onclick="resetDashboard()">Reset Dashboard</button>
+    </section>
+
+  </div>
+
+  <a href="https://wa.me/447510730200" target="_blank" class="floating-support">
+    💬
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

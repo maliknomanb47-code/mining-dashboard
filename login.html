@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Ethereum Mining Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-body">
+
+  <div class="login-box">
+    <h1>Ethereum Miner</h1>
+    <p>Login to continue</p>
+
+    <input type="text" id="username" placeholder="Enter username" autocomplete="username" />
+    <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" />
+
+    <button onclick="loginUser()">Login</button>
+
+    <small>Demo: any username & password</small>
+  </div>
+
+  <script>
+    if (localStorage.getItem("isLoggedIn") === "true") {
+      window.location.href = "index.html";
+    }
+
+    function loginUser() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "" || password === "") {
+        alert("Please enter username and password");
+        return;
+      }
+
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("username", username);
+
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
